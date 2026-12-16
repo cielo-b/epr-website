@@ -55,16 +55,13 @@ export function Header({ lang, t, links, phone, email, logo }: { lang: Lang; t: 
         </div>
       </div>
       <div className="wrap flex min-h-20 items-center justify-between gap-4 py-3">
-        <Link href={`/${lang}`} className="flex min-w-0 items-center gap-3">
+        <Link href={`/${lang}`} className="flex min-w-0 items-center" aria-label={`${t.churchName}, ${t.home}`}>
           {logo ? (
-            <img src={logo} alt="" width={44} height={44} className="h-11 w-11 object-contain" />
+            // The logo carries the church's name (map of Rwanda, cross, "Eglise Presbytérienne au Rwanda – EPR").
+            <img src={logo} alt={t.churchName} className="h-11 w-auto max-w-[11.5rem] object-contain sm:h-14 sm:max-w-[15rem]" />
           ) : (
-            <span aria-hidden className="flex h-11 w-11 items-center justify-center rounded bg-hill text-sm font-bold tracking-wide text-white">EPR</span>
+            <span className="text-[1.05rem] font-semibold tracking-tight">{t.churchName}</span>
           )}
-          <span className="flex min-w-0 flex-col leading-tight">
-            <span className="text-[0.95rem] font-semibold tracking-tight sm:text-[1.05rem]">{t.churchName}</span>
-            <span className="hidden text-sm text-ink-3 sm:block">Eglise Presbytérienne au Rwanda</span>
-          </span>
         </Link>
         <nav aria-label={t.menu} className="hidden lg:block">
           <ul className="flex items-center gap-1">

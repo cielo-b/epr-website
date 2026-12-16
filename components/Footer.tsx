@@ -17,7 +17,10 @@ export function Footer({ lang, t, site, links }: { lang: Lang; t: Dict; site: Si
       <div className="bg-hill-deep text-white/85">
         <div className="wrap grid gap-12 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
           <div className="flex flex-col gap-4">
-            <p className="text-xl font-semibold text-white">{t.churchName}</p>
+            <p className="flex items-center gap-3 text-xl font-semibold text-white">
+              <img src="/epr/icon.png" alt="" width={44} height={44} className="h-11 w-11 rounded bg-white p-1" />
+              {t.churchName}
+            </p>
             {pick(site.footerText, lang) && <p className="max-w-sm">{pick(site.footerText, lang)}</p>}
             <div className="mt-2">
               <p className="font-semibold text-white">{t.newsletter}</p>
